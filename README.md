@@ -1,118 +1,277 @@
-# FreshCart — Instacart-style Full-Stack Grocery Delivery Project
+# 🛒 FreshCart – Full Stack Grocery Delivery Application
 
-A college project starter with a separate **frontend**, **Node.js/Express backend**, and **Supabase PostgreSQL database**.
+FreshCart is a full-stack online grocery shopping web application inspired by Instacart. It provides users with a convenient platform to browse grocery products, add products to their shopping cart, and place orders online.
 
-## Features
-- Responsive grocery storefront with category filters and product search
-- Product catalog loaded from the database through the backend API
-- Shopping cart with quantity controls and subtotal
-- Demo checkout that creates an order and order items in Supabase
-- REST APIs for health, products, and orders
+The application is developed using HTML, CSS, JavaScript, Node.js, Express.js and Supabase. It includes a REST API backend and a PostgreSQL database for managing products, customer orders and order items.
 
-## Project structure
+## 🌐 Live Deployment
+
+| Component | Deployment URL |
+|---|---|
+| Frontend (Vercel) | https://freshcart-fullstack-frontend.vercel.app/ |
+| Backend (Render) | https://freshcart-fullstack.onrender.com |
+| Backend Health Check | https://freshcart-fullstack.onrender.com/api/health |
+
+**Live Application:** https://freshcart-fullstack-frontend.vercel.app/
+
+## ✨ Features
+
+- Clean and responsive user interface.
+- Browse available grocery products.
+- Product categories.
+- Add products to shopping cart.
+- Increase or decrease product quantities.
+- Automatic cart total calculation.
+- Customer name and delivery address collection.
+- Place grocery orders.
+- Product availability validation.
+- Stock quantity validation.
+- Automatic order total calculation.
+- Store customer orders in Supabase.
+- Store individual order items.
+- Retrieve order details using order ID.
+- Backend API integration.
+
+## 🛠️ Technologies Used
+
+### Frontend
+- HTML5
+- CSS3
+- JavaScript
+
+### Backend
+- Node.js
+- Express.js
+- REST API
+- CORS
+- dotenv
+
+### Database
+- Supabase
+- PostgreSQL
+
+### Deployment and Development Tools
+- Git
+- GitHub
+- Vercel
+- Render
+- Visual Studio Code
+- npm
+
+## 📂 Project Structure
+
 ```text
 Instacart_FullStack_Project/
+│
 ├── frontend/
 │   ├── index.html
-│   ├── style.css
 │   ├── app.js
-│   └── config.js.example
+│   ├── config.js
+│   └── style.css
+│
 ├── backend/
 │   ├── src/
-│   │   ├── server.js
+│   │   ├── routes/
+│   │   │   ├── products.js
+│   │   │   └── orders.js
+│   │   │
 │   │   ├── supabase.js
-│   │   └── routes/
-│   │       ├── products.js
-│   │       └── orders.js
+│   │   └── server.js
+│   │
 │   ├── package.json
-│   └── .env.example
-├── supabase/
-│   └── schema.sql
+│   └── .env
+│
 └── README.md
 ```
 
-## 1. Set up the database
-1. Create a project at https://supabase.com/.
-2. Open **SQL Editor** in the Supabase dashboard.
-3. Open `supabase/schema.sql`, copy all its SQL, paste it into SQL Editor, and click **Run**.
-4. In **Project Settings → API**, copy the Project URL and the `service_role` key. Keep the service role key private.
+## 🔗 Backend API Endpoints
 
-## 2. Configure and run the backend (Windows PowerShell)
-Open PowerShell in the project folder and run:
+**Base URL:**
 
-```powershell
-cd backend
-Copy-Item .env.example .env
-notepad .env
-```
+https://freshcart-fullstack.onrender.com
 
-Replace the values in `.env`:
-- `SUPABASE_URL` = `https://YOUR_PROJECT_ID.supabase.co`
-- `SUPABASE_SERVICE_ROLE_KEY` = your Supabase `service_role` key
-- Keep `PORT=5000`
-
-**Important:** `SUPABASE_URL` is your Supabase project URL. It is NOT `http://localhost:5000/api`. The local API address is only the frontend's `API_BASE_URL`.
-
-Then install and start:
-
-```powershell
-npm.cmd install
-npm.cmd run dev
-```
-
-Expected message: `FreshCart API running at http://localhost:5000`
-
-Test in a browser: `http://localhost:5000/api/health`
-
-If you see `EADDRINUSE`, another backend is already using port 5000. Stop the other terminal with `Ctrl+C`, or change `PORT` in `.env` and `API_BASE_URL` in `frontend/config.js` to the same new port.
-
-## 3. Configure and run the frontend
-Open a **second** PowerShell window in the project folder:
-
-```powershell
-cd frontend
-Copy-Item config.js.example config.js
-notepad config.js
-```
-
-For this starter, the frontend calls the backend API at `http://localhost:5000/api`. The Supabase URL and anon key fields are included for future client-side auth work; this demo storefront does not need to expose any secret key.
-
-Start the static frontend server:
-
-```powershell
-py -m http.server 5500
-```
-
-Open `http://localhost:5500`.
-
-## API endpoints
-| Method | Endpoint | Purpose |
+| HTTP Method | Endpoint | Description |
 |---|---|---|
 | GET | `/api/health` | Check backend status |
-| GET | `/api/products` | List active products |
-| GET | `/api/products?category=Fruits` | Filter by category |
-| GET | `/api/products?search=apple` | Search product names |
-| GET | `/api/products/:id` | Get one product |
-| POST | `/api/orders` | Create an order with items |
-| GET | `/api/orders/:id` | Get an order and its items |
+| GET | `/api/products` | Retrieve grocery products |
+| POST | `/api/orders` | Create a new order |
+| GET | `/api/orders/:id` | Retrieve order details |
 
-### Example order request
+## 🗄️ Database Structure
+
+The application uses Supabase PostgreSQL for storing and managing application data.
+
+### 1. Products Table
+
+Stores grocery product information.
+
+- Product ID
+- Product Name
+- Price
+- Stock
+- Active Status
+
+### 2. Orders Table
+
+Stores customer order information.
+
+- Order ID
+- Customer Name
+- Delivery Address
+- Total Amount
+- Order Status
+
+### 3. Order Items Table
+
+Stores individual products associated with each order.
+
+- Order Item ID
+- Order ID
+- Product ID
+- Product Name
+- Quantity
+- Unit Price
+- Line Total
+
+## ⚙️ Installation and Setup
+
+### Prerequisites
+
+- Node.js installed
+- npm installed
+- Git installed
+- Supabase account
+
+### Step 1: Clone the Repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+### Step 2: Navigate to the Project Folder
+
+```bash
+cd Instacart_FullStack_Project
+```
+
+### Step 3: Navigate to the Backend Folder
+
+```bash
+cd backend
+```
+
+### Step 4: Install Dependencies
+
+```bash
+npm install
+```
+
+### Step 5: Configure Environment Variables
+
+Create a `.env` file inside the backend folder.
+
+Add your own Supabase credentials:
+
+```env
+PORT=5000
+SUPABASE_URL=YOUR_SUPABASE_PROJECT_URL
+SUPABASE_SERVICE_ROLE_KEY=YOUR_SUPABASE_SECRET_KEY
+```
+
+**Important:** Never upload your `.env` file or Supabase service-role secret key to GitHub.
+
+### Step 6: Start the Backend Server
+
+```bash
+npm run dev
+```
+
+The backend server runs locally at:
+
+http://localhost:5000
+
+### Step 7: Test Backend
+
+Open the following endpoint:
+
+http://localhost:5000/api/health
+
+Expected response:
+
 ```json
 {
-  "customer_name": "Demo User",
-  "delivery_address": "Chennai, Tamil Nadu",
-  "items": [
-    { "product_id": "UUID_FROM_PRODUCTS_API", "quantity": 2 }
-  ]
+  "status": "ok",
+  "service": "FreshCart API"
 }
 ```
 
-## Database tables
-- `products`: grocery catalog, category, price, stock, availability
-- `orders`: customer and delivery details, total, order status
-- `order_items`: products and quantities belonging to each order
+## 🔄 Application Workflow
 
-## Important security notes
-- Never put the Supabase `service_role` key in frontend files or GitHub.
-- `.env` is ignored by Git. Do not upload it.
-- This is an educational demo. Production checkout should add authentication, server-side stock locking/transactions, payment integration, delivery tracking, and stricter order access policies.
+1. The user opens the FreshCart website.
+2. The frontend requests grocery products from the backend.
+3. The backend retrieves product information from Supabase.
+4. The user browses products and adds items to the cart.
+5. The user enters customer and delivery details.
+6. The backend validates product availability and quantities.
+7. The backend calculates the total order amount.
+8. The order information is stored in the Supabase Orders table.
+9. Individual product details are stored in the Order Items table.
+10. The user receives an order confirmation.
+
+## 🚀 Deployment Architecture
+
+FreshCart uses three platforms for deployment and database management.
+
+### Frontend – Vercel
+
+The frontend application is hosted on Vercel.
+
+Live URL: https://freshcart-fullstack-frontend.vercel.app/
+
+### Backend – Render
+
+The Node.js and Express.js backend is deployed on Render.
+
+Backend URL: https://freshcart-fullstack.onrender.com
+
+### Database – Supabase
+
+Supabase PostgreSQL manages products, customer orders and order items.
+
+## 🔮 Future Enhancements
+
+- User registration and login.
+- Secure user authentication.
+- Online payment integration.
+- Order tracking system.
+- Admin dashboard.
+- Product search and filtering.
+- Customer order history.
+- Delivery status management.
+- Product reviews and ratings.
+
+## 🎯 Project Objective
+
+The main objective of FreshCart is to develop a real-world full-stack grocery shopping application that demonstrates frontend development, backend API development, database integration and cloud deployment.
+
+## 👨‍💻 Project Details
+
+| Category | Details |
+|---|---|
+| Project Name | FreshCart |
+| Project Category | Full Stack Web Development |
+| Application Type | Online Grocery Shopping and Ordering System |
+| Frontend | HTML, CSS, JavaScript |
+| Backend | Node.js, Express.js |
+| Database | Supabase PostgreSQL |
+| Frontend Hosting | Vercel |
+| Backend Hosting | Render |
+| Project Purpose | Academic / College Project |
+
+---
+
+## ⭐ Conclusion
+
+FreshCart demonstrates the integration of frontend technologies, backend development, REST APIs and cloud database management to create a functional online grocery shopping application.
+
+**FreshCart – Fresh Groceries, Delivered to Your Doorstep! 🛒**
