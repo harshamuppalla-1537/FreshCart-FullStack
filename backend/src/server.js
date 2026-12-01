@@ -1,16 +1,52 @@
+
 require("dotenv").config();
+
 const express = require("express");
 const cors = require("cors");
 const supabase = require("./supabase");
 const productRoutes = require("./routes/products");
 const orderRoutes = require("./routes/orders");
+
 const app = express();
-app.use(cors({ origin: true }));
+
+// Allow requests from your Vercel frontend
+app.use(cors({
+    origin: [
+        "https://freshcart-fullstack-frontend-git-main-harsha-f4b3.vercel.app"
+    ],
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+}));
+
 app.use(express.json());
-app.get("/api/health", (_req,res)=>res.json({status:"ok",service:"FreshCart API"}));
+
+// Health check
+app.get("/api/health", (_req, res) => {
+    res.json({
+        status: "ok",
+        service: "FreshCart API"
+    });
+});
+
+// API routes
 app.use("/api/products", productRoutes);
 app.use("/api/orders", orderRoutes);
-app.use((err,_req,res,_next)=>{console.error(err);res.status(500).json({error:"Internal server error"});});
-const port = Number(process.env.PORT)||5000;
-const server=app.listen(port,()=>console.log(`FreshCart API running at http://localhost:${port}`));
-process.on("SIGINT",()=>server.close(()=>process.exit(0)));
+
+// Error handling
+app.use((err, _req, res, _next) => {
+    console.error(err);
+    res.status(500).json({
+        error: "Internal server error"
+    });
+});
+
+// Start server
+const port = Number(process.env.PORT) || 5000;
+
+const server = app.listen(port, () => {
+    console.log(`FreshCart API running on port ${port}`);
+});
+
+process.on("SIGINT", () => {
+    server.close(() => process.exit(0));
+});
