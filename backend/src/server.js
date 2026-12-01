@@ -10,13 +10,16 @@ const orderRoutes = require("./routes/orders");
 const app = express();
 
 // Allow requests from your Vercel frontend
+
+// Allow requests from your Vercel frontend
 app.use(cors({
     origin: [
-        "https://freshcart-fullstack-frontend-git-main-harsha-f4b3.vercel.app"
+        "https://freshcart-fullstack-frontend.vercel.app"
     ],
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"]
 }));
+
 
 app.use(express.json());
 
