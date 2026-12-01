@@ -1,4 +1,4 @@
-const API = (window.APP_CONFIG?.API_BASE_URL || "http://localhost:5000/api").replace(/\/$/,"");
+const API = (window.APP_CONFIG?.API_BASE_URL || "https://freshcart-fullstack.onrender.com/api").replace(/\/$/,"");
 const $ = (id) => document.getElementById(id);
 let products = [], cart = [], activeCategory = "All";
 const categories = [{name:"All",icon:"🛍️"},{name:"Fruits",icon:"🍎"},{name:"Vegetables",icon:"🥦"},{name:"Dairy",icon:"🥛"},{name:"Bakery",icon:"🍞"},{name:"Snacks",icon:"🍪"}];
