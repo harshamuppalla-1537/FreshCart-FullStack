@@ -8,8 +8,7 @@ The application is developed using HTML, CSS, JavaScript, Node.js, Express.js an
 
 | Component | Deployment URL |
 |---|---|
-| Frontend (Vercel) | https://freshcart-fullstack-frontend.vercel.app/ |
-| Backend (Render) | https://freshcart-fullstack.onrender.com |
+| Frontend (Vercel) | https://freshcart-fullstack-frontend.vercel.app/ ||
 | Backend Health Check | https://freshcart-fullstack.onrender.com/api/health |
 
 **Live Application:** https://freshcart-fullstack-frontend.vercel.app/
