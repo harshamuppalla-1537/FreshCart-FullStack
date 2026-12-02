@@ -1,7 +1,7 @@
-// Copy this file to config.js and add your Supabase project values.
-// Use the SUPABASE anon/public key here. NEVER put the service_role key in frontend code.
+// Copy this file to config.js and enter your Supabase project values.
+// Use the Publishable key (or legacy anon key), NEVER the service_role/secret key.
 window.APP_CONFIG = {
   API_BASE_URL: "http://localhost:5000/api",
   SUPABASE_URL: "https://YOUR_PROJECT_ID.supabase.co",
-  SUPABASE_ANON_KEY: "YOUR_SUPABASE_ANON_KEY"
+  SUPABASE_ANON_KEY: "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY"
 };
