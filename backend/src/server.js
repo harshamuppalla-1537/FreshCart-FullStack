@@ -9,18 +9,28 @@ const orderRoutes = require("./routes/orders");
 
 const app = express();
 
-// Allow requests from your Vercel frontend
+// Allowed frontend URLs
+const allowedOrigins = [
+    "https://freshcart-fullstack-frontend.vercel.app",
+    "https://freshcart-fullstack-frontend-nnhq2efb-harsha-f4b3.vercel.app"
+];
 
-// Allow requests from your Vercel frontend
+// CORS configuration
 app.use(cors({
-    origin: [
-        "https://freshcart-fullstack-frontend.vercel.app"
-    ],
+    origin: function (origin, callback) {
+        // Allow requests without an Origin header (health checks, etc.)
+        if (!origin || allowedOrigins.includes(origin)) {
+            return callback(null, true);
+        }
+
+        console.log("Blocked by CORS:", origin);
+        return callback(new Error("Not allowed by CORS"));
+    },
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"]
 }));
 
-
+// Parse JSON request bodies
 app.use(express.json());
 
 // Health check
@@ -37,7 +47,8 @@ app.use("/api/orders", orderRoutes);
 
 // Error handling
 app.use((err, _req, res, _next) => {
-    console.error(err);
+    console.error("Server error:", err.message);
+
     res.status(500).json({
         error: "Internal server error"
     });
@@ -46,10 +57,18 @@ app.use((err, _req, res, _next) => {
 // Start server
 const port = Number(process.env.PORT) || 5000;
 
-const server = app.listen(port, () => {
+const server = app.listen(port, "0.0.0.0", () => {
     console.log(`FreshCart API running on port ${port}`);
 });
 
-process.on("SIGINT", () => {
-    server.close(() => process.exit(0));
-});
+// Graceful shutdown
+function shutdown() {
+    console.log("Shutting down FreshCart API...");
+
+    server.close(() => {
+        process.exit(0);
+    });
+}
+
+process.on("SIGINT", shutdown);
+process.on("SIGTERM", shutdown);
