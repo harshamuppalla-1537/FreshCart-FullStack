@@ -1,4 +1,7 @@
 # 🛒 FreshCart – Full Stack Grocery Delivery Application
+<img width="1920" height="1080" alt="Screenshot 2026-12-06 131418" src="https://github.com/user-attachments/assets/f761e3ad-458c-46be-9539-948d3f14f96c" />
+<img width="1920" height="1080" alt="Screenshot 2026-12-06 131516" src="https://github.com/user-attachments/assets/a67336a8-2ba4-4e45-abb7-a5b820e58dd0" />
+
 
 FreshCart is a full-stack online grocery shopping web application inspired by Instacart. It provides users with a convenient platform to browse grocery products, add products to their shopping cart, and place orders online.
 
